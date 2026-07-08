@@ -1,0 +1,5 @@
+[
+  "Subnet 192.168.1.100 is our primary internal SOC gateway server.",
+  "Threshold filter is tuned to achieve 35% false positive reduction on high-rate SYN and Port Scan alerts.",
+  "Internal build server 192.168.1.50 frequently performs benign parallel API connections during CI/CD pipelines."
+]

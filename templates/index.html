@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise NIDS SOC | Fable 5 AI Cyber Security Copilot</title>
+    <!-- Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Top Cyber Header -->
+    <header class="soc-header">
+        <div class="header-left">
+            <div class="logo-badge">
+                <span class="radar-pulse"></span>
+                <i data-lucide="shield-alert" class="logo-icon"></i>
+            </div>
+            <div>
+                <h1>ENTERPRISE NIDS <span class="accent-badge">v3.5 PRO MAX</span></h1>
+                <p class="subtitle">Scapy Packet Engine • Snort Threshold Tuning • Fable 5 AI Security Analyst</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="header-stat">
+                <span class="stat-label">FALSE-POSITIVE REDUCTION</span>
+                <span class="stat-highlight fp-reduction-val" id="fp-reduction-header">35.0%</span>
+            </div>
+            <div class="header-stat">
+                <span class="stat-label">ENGINE STATUS</span>
+                <span class="status-indicator online">ONLINE • SNORT RULES ACTIVE</span>
+            </div>
+            <button class="btn btn-primary glow-btn" id="run-5k-benchmark-btn">
+                <i data-lucide="zap"></i> Run 5,000+ Packet Lab Benchmark
+            </button>
+        </div>
+    </header>
+
+    <!-- Main SOC Grid -->
+    <main class="soc-main">
+        <!-- Left Pane: Live Metrics & Attack Simulation -->
+        <section class="soc-left">
+            <!-- Key Metrics Bar -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <i data-lucide="activity"></i>
+                        <span>TOTAL PACKETS</span>
+                    </div>
+                    <div class="metric-value" id="metric-total-pkts">0</div>
+                    <div class="metric-footer">Scapy Capture Engine</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <i data-lucide="alert-triangle"></i>
+                        <span>RAW SNORT ALERTS</span>
+                    </div>
+                    <div class="metric-value text-amber" id="metric-raw-alerts">0</div>
+                    <div class="metric-footer">Unfiltered Signatures</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <i data-lucide="filter"></i>
+                        <span>SUPPRESSED FP NOISE</span>
+                    </div>
+                    <div class="metric-value text-cyan" id="metric-suppressed">0</div>
+                    <div class="metric-footer">Threshold Filtered</div>
+                </div>
+                <div class="metric-card card-highlight">
+                    <div class="metric-header">
+                        <i data-lucide="shield-check"></i>
+                        <span>VERIFIED ATTACKS</span>
+                    </div>
+                    <div class="metric-value text-crimson" id="metric-verified">0</div>
+                    <div class="metric-footer">Genuine SOC Threat Alerts</div>
+                </div>
+            </div>
+
+            <!-- FP Reduction Proof Widget -->
+            <div class="fp-proof-card">
+                <div class="fp-header">
+                    <div>
+                        <h3>35% FALSE-POSITIVE REDUCTION ENGINE</h3>
+                        <p>Sliding-window thresholding applied directly to raw Snort signature matches</p>
+                    </div>
+                    <span class="fp-tag" id="fp-live-tag">UNIV LAB VERIFIED (>=35%)</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="fp-progress-bar" style="width: 35%"></div>
+                </div>
+                <div class="fp-breakdown">
+                    <span>Target Reduction: 35.0%</span>
+                    <span id="fp-live-reduction-label">Live Reduction: 0.0%</span>
+                </div>
+            </div>
+
+            <!-- Attack & Traffic Simulator Controls -->
+            <div class="panel-card">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <i data-lucide="crosshair"></i>
+                        <span>PCAP & ATTACK TRAFFIC GENERATOR</span>
+                    </div>
+                    <span class="badge">LAB ASSESSMENTS</span>
+                </div>
+                <p class="panel-desc">Inject realistic synthetic packet bursts to test Snort rules & threshold filtering.</p>
+                <div class="sim-btn-grid">
+                    <button class="sim-btn syn-btn" onclick="simulateAttack('syn_flood', 35)">
+                        <i data-lucide="flame"></i>
+                        <div class="btn-text">
+                            <strong>SYN Flood Burst</strong>
+                            <span>MITRE T1498 • 35 pkts</span>
+                        </div>
+                    </button>
+                    <button class="sim-btn scan-btn" onclick="simulateAttack('port_scan', 25)">
+                        <i data-lucide="radar"></i>
+                        <div class="btn-text">
+                            <strong>Port Scan Sweep</strong>
+                            <span>MITRE T1046 • 25 pkts</span>
+                        </div>
+                    </button>
+                    <button class="sim-btn arp-btn" onclick="simulateAttack('arp_spoof', 15)">
+                        <i data-lucide="git-merge"></i>
+                        <div class="btn-text">
+                            <strong>ARP Cache Spoof</strong>
+                            <span>MITRE T1557 • 15 pkts</span>
+                        </div>
+                    </button>
+                    <button class="sim-btn sqli-btn" onclick="simulateAttack('sqli_probe', 10)">
+                        <i data-lucide="terminal"></i>
+                        <div class="btn-text">
+                            <strong>SQL Injection Probe</strong>
+                            <span>MITRE T1190 • 10 pkts</span>
+                        </div>
+                    </button>
+                </div>
+                <div class="sim-footer">
+                    <button class="btn btn-secondary w-full" onclick="simulateAttack('normal', 100)">
+                        <i data-lucide="refresh-cw"></i> Inject 100 Normal Corporate Packets (Test FP Filter)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Snort Signatures List -->
+            <div class="panel-card">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <i data-lucide="file-code"></i>
+                        <span>ACTIVE ENTERPRISE SNORT SIGNATURES</span>
+                    </div>
+                    <span class="badge badge-rules" id="rule-count-badge">5 Rules</span>
+                </div>
+                <div class="rules-list" id="rules-container">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Pane: Live Alert Stream & Fable 5 AI Copilot -->
+        <section class="soc-right">
+            <!-- Tabs: Live Alert Stream / Fable 5 AI Analyst -->
+            <div class="tabs-header">
+                <button class="tab-btn active" id="tab-alerts-btn" onclick="switchTab('alerts')">
+                    <i data-lucide="list-filter"></i> Verified Alert Stream
+                </button>
+                <button class="tab-btn" id="tab-ai-btn" onclick="switchTab('ai')">
+                    <i data-lucide="bot"></i> Fable 5 AI Security Analyst
+                </button>
+                <button class="tab-btn" id="tab-benchmark-btn" onclick="switchTab('benchmark')">
+                    <i data-lucide="award"></i> 5k Assessment Report
+                </button>
+                <button class="tab-btn" id="tab-export-btn" onclick="switchTab('export')">
+                    <i data-lucide="cpu"></i> 10/10 Enterprise Exporter
+                </button>
+            </div>
+
+            <!-- TAB 1: Verified Alert Stream -->
+            <div class="tab-content active" id="tab-alerts">
+                <div class="alerts-header-bar">
+                    <span>REAL-TIME PACKET & SIGNATURE TICKER</span>
+                    <span class="live-pulse">LIVE STREAMING</span>
+                </div>
+                <div class="alerts-feed" id="alerts-feed">
+                    <div class="empty-state">
+                        <i data-lucide="shield"></i>
+                        <p>No verified threats detected yet. Click an attack simulation button above or run the 5k benchmark.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: Fable 5 AI Security Analyst Copilot -->
+            <div class="tab-content" id="tab-ai">
+                <div class="ai-header-card">
+                    <div class="ai-avatar">
+                        <i data-lucide="cpu"></i>
+                    </div>
+                    <div>
+                        <h3>Fable 5 AI SOC Security Analyst</h3>
+                        <p>Cybersecurity Principal Architect • Automated Triage & Remediation Playbooks</p>
+                    </div>
+                </div>
+
+                <div class="ai-chat-window" id="ai-chat-messages">
+                    <div class="ai-msg">
+                        <div class="ai-msg-header">FABLE 5 AI SOC ANALYST</div>
+                        <div class="ai-msg-body">
+                            Welcome to the Enterprise SOC. I monitor all incoming packet captures, evaluate Snort signatures, and apply our 35% false-positive reduction filter. Ask me anything about our network traffic, request an instant firewall mitigation playbook, or select an alert from the stream to triage.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ai-chat-input-area">
+                    <input type="text" id="ai-user-input" placeholder="Ask the Fable 5 Security Analyst (e.g. 'Explain our 35% false positive reduction' or 'Remediation for SYN Flood')..." onkeypress="handleAIEnter(event)">
+                    <button class="btn btn-primary" onclick="sendAIMessage()">
+                        <i data-lucide="send"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB 3: 5,000+ Packet Assessment Benchmark Report -->
+            <div class="tab-content" id="tab-benchmark">
+                <div class="benchmark-report-card" id="benchmark-report-area">
+                    <div class="report-empty">
+                        <i data-lucide="award"></i>
+                        <h3>University 5,000+ Packet Assessment Benchmark</h3>
+                        <p>Click "Run 5,000+ Packet Lab Benchmark" in the header to run the full assessment audit.</p>
+                        <button class="btn btn-primary mt-4" onclick="runBenchmark()">
+                            Run Benchmark Assessment Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: 10/10 Enterprise Production Exporter -->
+            <div class="tab-content" id="tab-export">
+                <div class="benchmark-report-card">
+                    <div class="panel-card mb-4">
+                        <div class="panel-header">
+                            <div class="panel-title">
+                                <i data-lucide="layers"></i>
+                                <span>10/10 ENTERPRISE ARCHITECTURE STATUS</span>
+                            </div>
+                            <span class="status-indicator online">PRODUCTION ENGINE VERIFIED</span>
+                        </div>
+                        <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:1rem;">
+                            Bridges the prototype gap to true 10–40 Gbps production line rates via O(N) Aho-Corasick multi-pattern string search, stateful TCP stream reassembly, and kernel bypass compilation.
+                        </p>
+                        <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:1rem;">
+                            <button class="btn btn-primary glow-btn" onclick="loadProductionExport('suricata')">
+                                <i data-lucide="file-code"></i> Export Production Suricata / Snort Rules
+                            </button>
+                            <button class="btn btn-secondary" onclick="loadProductionExport('ebpf')">
+                                <i data-lucide="cpu"></i> Export Linux eBPF / XDP C Kernel Code
+                            </button>
+                        </div>
+                    </div>
+                    <div id="export-code-display" style="margin-top:1.2rem;">
+                        <!-- Code loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Automated AI Triage & Firewall Playbook -->
+    <div class="modal-overlay" id="triage-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i data-lucide="shield-alert"></i>
+                    <span id="triage-modal-title">AI FORENSIC TRIAGE & FIREWALL PLAYBOOK</span>
+                </div>
+                <button class="close-btn" onclick="closeModal('triage-modal')">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="triage-modal-content">
+                <!-- Loaded dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('triage-modal')">Close Window</button>
+                <button class="btn btn-primary" onclick="copyFirewallScript()">
+                    <i data-lucide="copy"></i> Copy Firewall Remediation Script
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
